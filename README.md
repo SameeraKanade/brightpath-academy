@@ -4,7 +4,7 @@ A responsive coaching institute website built using React.js and Vite. BrightPat
 
 ## 🌐 Live Demo
 
-[Visit BrightPath Academy] https://brightpath-academy-gamma.vercel.app/
+[Visit BrightPath Academy](https://brightpath-academy-gamma.vercel.app/)
 
 ## 📌 Project Overview
 
@@ -35,11 +35,30 @@ The website allows visitors to explore available courses, learn about the instit
 - Vercel
 - FormSubmit
 
+## 📸 Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Courses Section
+![Courses Section](screenshots/courses.png)
+
+### About and Faculty Sections
+![About and Faculty](screenshots/about-faculty.png)
+
+### Contact and Footer
+![Contact Section](screenshots/contact.png)
+
 ## 📂 Project Structure
 
 ```text
 brightpath-academy/
 ├── public/
+├── screenshots/
+│   ├── home.png
+│   ├── courses.png
+│   ├── about-faculty.png
+│   └── contact.png
 ├── src/
 │   ├── assets/
 │   ├── App.jsx
@@ -51,8 +70,6 @@ brightpath-academy/
 ```
 
 ## ⚙️ Installation and Setup
-
-Follow these steps to run the project locally.
 
 **1. Clone the repository**
 
@@ -83,16 +100,6 @@ Open the local URL displayed in your terminal to view the website.
 ## 🚀 Deployment
 
 The project is deployed using Vercel and connected to GitHub for automatic deployments.
-
-## 📸 Screenshots
-
-Add screenshots of the following sections here:
-
-- Home Page
-- Courses Section
-- About Us Section
-- Faculty Section
-- Contact Section
 
 ## 📩 Enquiry Form
 
