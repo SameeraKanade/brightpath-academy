@@ -1,16 +1,113 @@
-# React + Vite
+# BrightPath Academy – Coaching Institute Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive coaching institute website built using React.js and Vite. BrightPath Academy provides a clean and user-friendly platform to explore courses and submit course enquiries.
 
-Currently, two official plugins are available:
+## 🌐 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[Visit BrightPath Academy] https://brightpath-academy-gamma.vercel.app/
 
-## React Compiler
+## 📌 Project Overview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+BrightPath Academy is a frontend web development project created to demonstrate a modern website for a fictional coaching institute.
 
-## Expanding the Oxlint configuration
+The website allows visitors to explore available courses, learn about the institute, view faculty profiles and submit enquiries through a contact form.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## ✨ Features
+
+- Responsive design for desktop and mobile devices
+- Navigation with smooth scrolling
+- Hero section with institute introduction
+- Course cards with course selection functionality
+- About Us section with mission, vision and commitment
+- Faculty profiles
+- Contact and enquiry form
+- Automatic course selection when clicking View Course
+- Email enquiry integration using FormSubmit
+
+## 🛠️ Technologies Used
+
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Vite
+- Git and GitHub
+- Vercel
+- FormSubmit
+
+## 📂 Project Structure
+
+```text
+brightpath-academy/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run the project locally.
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/SameeraKanade/brightpath-academy.git
+```
+
+**2. Navigate to the project folder**
+
+```bash
+cd brightpath-academy
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Start the development server**
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal to view the website.
+
+## 🚀 Deployment
+
+The project is deployed using Vercel and connected to GitHub for automatic deployments.
+
+## 📸 Screenshots
+
+Add screenshots of the following sections here:
+
+- Home Page
+- Courses Section
+- About Us Section
+- Faculty Section
+- Contact Section
+
+## 📩 Enquiry Form
+
+The contact form uses FormSubmit to deliver visitor enquiries to the configured email address.
+
+## ⚠️ Disclaimer
+
+BrightPath Academy is a fictional institute created for portfolio and learning purposes. Faculty profiles and institute information are illustrative and do not represent an actual coaching institute.
+
+## 👩‍💻 Developer
+
+**Sameera Kanade**
+
+GitHub: [SameeraKanade](https://github.com/SameeraKanade)
+
+---
+
+⭐ If you like this project, consider giving the repository a star!
