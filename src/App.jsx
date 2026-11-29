@@ -26,17 +26,19 @@ const courses = [
   }
 ]
 
-function CourseCard({ title, description, duration, level }) {
+function CourseCard({ title, description, duration, level, onViewCourse }) {
   return (
     <div className="course-card">
-      <div className="course-icon">📘</div>
+      <div className="course-icon"></div>
       <span className="course-level">{level}</span>
       <h3>{title}</h3>
       <p>{description}</p>
 
       <div className="course-footer">
         <span>⏱ {duration}</span>
-        <button>View Course</button>
+        <button onClick={() => onViewCourse(title)}>
+          View Course
+        </button>
       </div>
     </div>
   )
@@ -88,7 +90,6 @@ function App() {
     message: ''
   })
 
-  const [successMessage, setSuccessMessage] = useState('')
 
   // Smooth scrolling function
   const scrollToSection = (sectionId) => {
@@ -101,31 +102,10 @@ function App() {
   const handleChange = (e) => {
     const { name, value } = e.target
 
-    setFormData({
-      ...formData,
+    setFormData((prevData) => ({
+      ...prevData,
       [name]: value
-    })
-
-    setSuccessMessage('')
-  }
-
-  // Handle form submission
-  const handleSubmit = (e) => {
-    e.preventDefault()
-
-    console.log("Enquiry Details:", formData)
-
-    setSuccessMessage(
-      "Thank you! Your enquiry has been submitted successfully."
-    )
-
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      course: '',
-      message: ''
-    })
+    }))
   }
 
   return (
@@ -230,6 +210,13 @@ function App() {
               description={course.description}
               duration={course.duration}
               level={course.level}
+              onViewCourse={(title) => {
+                setFormData((prevData) => ({
+                  ...prevData,
+                  course: title
+                }))
+                scrollToSection('contact')
+              }}
             />
           ))}
         </div>
@@ -349,90 +336,99 @@ function App() {
             </p>
 
             <p>
-              <strong>Email:</strong> info@brightpathacademy.com
+              <strong>Email:</strong> Please use the enquiry form below.
             </p>
 
             <p>
-              <strong>Phone:</strong> +91 98765 43210
+              <strong>Phone:</strong> Not available for this demo project.
             </p>
 
             <p>
-              <strong>Address:</strong> Pune, Maharashtra
+              <strong>Location:</strong> Fictional institute — no physical address.
             </p>
           </div>
 
           <div className="contact-form">
             <h3>Send an Enquiry</h3>
 
-            <form onSubmit={handleSubmit}>
+       
+<form
+  action="https://formsubmit.co/sameerakanade111@gmail.com"
+  method="POST"
+>
+  <input
+    type="hidden"
+    name="_subject"
+    value="New Enquiry - BrightPath Academy"
+  />
 
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-              />
+  <input
+    type="hidden"
+    name="_captcha"
+    value="true"
+  />
 
-              <input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-              />
+  <input
+    type="text"
+    name="name"
+    placeholder="Your Name"
+    value={formData.name}
+    onChange={handleChange}
+    required
+  />
 
-              <input
-                type="tel"
-                name="phone"
-                placeholder="Your Phone Number"
-                value={formData.phone}
-                onChange={handleChange}
-                pattern="[0-9]{10}"
-                title="Please enter a valid 10-digit phone number"
-                required
-              />
+  <input
+    type="email"
+    name="email"
+    placeholder="Your Email"
+    value={formData.email}
+    onChange={handleChange}
+    required
+  />
 
-              <select
-                name="course"
-                value={formData.course}
-                onChange={handleChange}
-                required
-              >
-                <option value="" disabled>Select a Course</option>
-                <option value="Quantitative Aptitude">
-                  Quantitative Aptitude
-                </option>
-                <option value="Logical Reasoning">
-                  Logical Reasoning
-                </option>
-                <option value="Verbal Ability">
-                  Verbal Ability
-                </option>
-              </select>
+  <input
+    type="tel"
+    name="phone"
+    placeholder="Your Phone Number"
+    value={formData.phone}
+    onChange={handleChange}
+    pattern="[0-9]{10}"
+    title="Please enter a valid 10-digit phone number"
+    required
+  />
 
-              <textarea
-                name="message"
-                placeholder="Your Message"
-                rows="4"
-                value={formData.message}
-                onChange={handleChange}
-                required
-              />
+  <select
+    name="course"
+    value={formData.course}
+    onChange={handleChange}
+    required
+  >
+    <option value="" disabled>Select a Course</option>
+    <option value="Quantitative Aptitude">
+      Quantitative Aptitude
+    </option>
+    <option value="Logical Reasoning">
+      Logical Reasoning
+    </option>
+    <option value="Verbal Ability">
+      Verbal Ability
+    </option>
+  </select>
 
-              <button type="submit">
-                Submit Enquiry
-              </button>
+  <textarea
+    name="message"
+    placeholder="Your Message"
+    rows="4"
+    value={formData.message}
+    onChange={handleChange}
+    required
+  />
 
-              {successMessage && (
-                <p className="success-message">
-                  {successMessage}
-                </p>
-              )}
+  <button type="submit">
+    Submit Enquiry
+  </button>
+</form>
 
-            </form>
           </div>
 
         </div>
@@ -464,17 +460,20 @@ function App() {
           </div>
 
           <div className="footer-contact">
-            <h3>Contact Us</h3>
-            <p>info@brightpathacademy.com</p>
-            <p>+91 98765 43210</p>
-            <p>Pune, Maharashtra</p>
+            <h3>Demo Contact</h3>
+            <p>Use the enquiry form to get in touch.</p>
+            <p>Phone support is not available.</p>
+            <p>Fictional institute — no physical address.</p>
           </div>
 
         </div>
 
         <div className="footer-bottom">
           <p>
-            © 2026 BrightPath Academy. All Rights Reserved.
+            © 2026 BrightPath Academy. Portfolio Demo Website.
+          </p>
+          <p>
+            BrightPath Academy is a fictional institute. Faculty profiles and institute information are illustrative.
           </p>
         </div>
 
